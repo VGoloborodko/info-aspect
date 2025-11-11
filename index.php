@@ -15,13 +15,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   } elseif (empty($service)) {
     $message = "<p style='color: red;'>Пожалуйста, выберите услугу</p>";
   } else {
-    $to = "proverka@proverka.testa";
+    $to = "info@inasp.ru";
     $subject = "Заявка с сайта";
     $mail_message = "Имя: $name\nТелефон: $phone\nEmail: $email\n\nКомментарий:\n$comment\n\nУслуга: $service";
 
-    $headers = "From: proverka@proverka.testa\r\nContent-Type: text/plain; charset=UTF-8\r\n";
+    $headers = "From: info@inasp.ru\r\nContent-Type: text/plain; charset=UTF-8\r\n";
 
-    if (mail($to, $subject, $mail_message, $headers, "-fproverka@proverka.testa")) {
+    if (mail($to, $subject, $mail_message, $headers, "-finfo@inasp.ru")) {
       header("Location: " . $_SERVER['PHP_SELF'] . "?success=1");
       exit;
     } else {
@@ -40,7 +40,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>НКО Инфо-Аспект</title>
+  <meta name="format-detection" content="telephone=no">
+  <title>Юридические услуги Рязань — Мы решим вашу проблему</title>
+  <meta name="description" content="Банкротство физлиц, банкротство через МФЦ, ЗоЗПП, трудовые споры, алименты под ключ. Опыт более 10 лет, 98% выигранных дел. Консультация бесплатно. Рассрочка от 6000₽/мес. Результат гарантирован!" />
   <link rel="stylesheet" href="/style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.0/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.0/ScrollTrigger.min.js"></script>
@@ -68,7 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       <div class="header-contact">
         <a href="tel:+74912990013" class="nav-link">+7 (491) 299-00-13</a>
-        <a href="#contact" class="contact-btn">Написать нам</a>
+        <a id="#" class="contact-btn openFormButton" style="cursor: pointer;">Написать нам</a>
       </div>
     </header>
   </div>
@@ -97,16 +99,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <section id="home" class="section sp-t-pink active">
       <div class="home-content">
         <div style="overflow: hidden;">
-          <h1 class="section-title animation-text">МНОГОПРОФИЛЬНАЯ КОНАЛТИНГОВАЯ&nbsp;КОМПАНИЯ</h1>
+          <h1 class="section-title animation-text">МНОГОПРОФИЛЬНАЯ КОНСАЛТИНГОВАЯ&nbsp;КОМПАНИЯ</h1>
         </div>
         <div style="overflow: hidden;">
           <h2 class="section-subtitle animation-text">ПРЕВРАЩАЕМ ПРОБЛЕМЫ В&nbsp;РЕШЕНИЯ</h2>
         </div>
         <div class="section-buttons animation-opacity">
           <!-- Добавлены обработчики для кнопок -->
-          <a href="#services-ur" class="btn btn-outline scroll-to-section">Юридические<br/> услуги</a>
-          <a href="#services-in" class="btn btn-outline scroll-to-section">Инжиниринговые<br/> услуги</a>
-          <!-- <a href="#" id="openFormButton" class="btn btn-primary scroll-to-section">Получить консультацию</a> -->
+          <a href="#services-ur" class="btn btn-outline scroll-to-section">Юридические<br /> услуги</a>
+          <a href="#services-in" class="btn btn-outline scroll-to-section">Инжиниринговые<br /> услуги</a>
+          <a href="#" class="btn btn-primary scroll-to-section openFormButton">Получить консультацию</a>
         </div>
       </div>
 
@@ -248,14 +250,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       <p class="section-content animation-opacity sp-b-blue">Общество с&nbsp;ограниченной ответственностью <br />&laquo;Научно-консультационное объединение &laquo;ИНФО-АСПЕКТ&raquo;</p>
       <p class="section-content animation-opacity sp-b-blue">Юридический (почтовый) адрес: 39 0000, г. Рязань, ул. Семинарская, д.&nbsp;53, офис 1/1</p>
       <p class="section-content animation-opacity sp-b-blue">Электронная почта: info@inasp.ru</p>
-      <p class="section-content animation-opacity sp-b-blue">Телефон: +7 (491) 299&nbsp;&mdash; 00&nbsp;&mdash; 13</p>
+      <p class="section-content animation-opacity sp-b-blue" style="color: white;">Телефон: +7 (491) 299-00-13</p>
       <p class="section-content animation-opacity sp-b-blue">Мы&nbsp;в&nbsp;соцсетях:</p>
 
       <div class="social-links animation-opacity">
-        <a target="_blank" href="#">
+        <a target="_blank" href="https://vk.com/infoasp">
           <img class="logo_social" src="/img/vk.png" alt="">
         </a>
-        <a target="_blank" href="">
+        <a target="_blank" href="https://t.me/tyt_lawyer">
           <img class="logo_social" src="/img/tg.png" alt="">
         </a>
         <!-- <a href="#"><i class="fab fa-dzen"></i></a> -->
@@ -274,9 +276,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <img src="/img/logo.png" alt="" />
         </a>
         <ul class="footer-links">
-          <li><i class="fas fa-map-marker-alt"></i> г. Рязань, ул. Семинарская, д.&nbsp;53, офис 1/1</li>
-          <li><i class="fas fa-phone-alt"></i> +7 (491) 299-00-13</li>
-          <li><i class="fas fa-envelope"></i> info@inasp.ru</li>
+          <li>г. Рязань, ул. Семинарская, д.&nbsp;53, офис 1/1</li>
+          <li>+7 (491) 299-00-13</li>
+          <li>info@inasp.ru</li>
         </ul>
       </div>
       <div class="footer-column">
@@ -287,12 +289,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       </div>
       <div class="footer-column">
         <div class="social-links">
-          <a target="_blank" href="#">
-          <img class="logo_social" src="/img/vk.png" alt="">
-        </a>
-        <a target="_blank" href="">
-          <img class="logo_social" src="/img/tg.png" alt="">
-        </a>
+          <a target="_blank" href="https://vk.com/infoasp">
+            <img class="logo_social" src="/img/vk.png" alt="">
+          </a>
+          <a target="_blank" href="https://t.me/tyt_lawyer">
+            <img class="logo_social" src="/img/tg.png" alt="">
+          </a>
           <!-- <a target="_blank" href="#"><i class="fab fa-dzen"></i></a> -->
         </div>
       </div>
@@ -337,23 +339,39 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
   </div>
 
+  <!-- Кнопка "Наверх" -->
+  <button id="scrollToTopBtn" class="scroll-to-top" style="display:none;">↑</button>
+
+  <!-- Блоки с проектоами и кофе -->
+  <div id="corner-counters">
+    <div class="corner-counter">
+      Успешно <br/>реализованных <br/>проектов&nbsp;<span id="projects-count">62</span>
+    </div>
+    <div class="corner-counter">
+      Выпито чашек <br/>кофе&nbsp;<span id="coffee-count">1054</span>
+    </div>
+  </div>
+
+
+
   <!-- Form popup -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       const popup = document.getElementById("popupForm");
-      const openBtn = document.getElementById("openFormButton");
+      const openBtns = document.querySelectorAll(".openFormButton");
       const closeBtn = document.getElementById("closePopup");
       const messageDiv = document.querySelector(".message");
       const form = document.querySelector("form");
 
-      openBtn.addEventListener("click", function() {
-        popup.style.display = "flex";
-        form.style.display = "block";
-        messageDiv.innerHTML = "";
-
-        form.reset();
-        const consentCheckbox = form.querySelector('input[name="consent"]');
-        if (consentCheckbox) consentCheckbox.checked = true;
+      openBtns.forEach(function(openBtn) {
+        openBtn.addEventListener("click", function() {
+          popup.style.display = "flex";
+          form.style.display = "block";
+          messageDiv.innerHTML = "";
+          form.reset();
+          const consentCheckbox = form.querySelector('input[name="consent"]');
+          if (consentCheckbox) consentCheckbox.checked = true;
+        });
       });
 
       closeBtn.addEventListener("click", function() {
@@ -406,6 +424,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </script>
 
   <script src="/script.js"></script>
+
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m, e, t, r, i, k, a) {
+      m[i] = m[i] || function() {
+        (m[i].a = m[i].a || []).push(arguments)
+      };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) {
+        if (document.scripts[j].src === r) {
+          return;
+        }
+      }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=105200418', 'ym');
+
+    ym(105200418, 'init', {
+      ssr: true,
+      webvisor: true,
+      clickmap: true,
+      ecommerce: "dataLayer",
+      accurateTrackBounce: true,
+      trackLinks: true
+    });
+  </script>
+  <noscript>
+    <div><img src="https://mc.yandex.ru/watch/105200418" style="position:absolute; left:-9999px;" alt="" /></div>
+  </noscript>
+  <!-- /Yandex.Metrika counter -->
+
 </body>
 
 </html>
